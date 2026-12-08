@@ -241,6 +241,7 @@ namespace Boots.Pages
                 }
 
 
+
                 CurProd.Name = ProdName.Text;
                 CurProd.ProductCategory.Id = Core.context.ProductCategory.FirstOrDefault(pc => pc.Name == ProdCat.SelectedItem.ToString()).Id;
                 CurProd.Description = ProdDesc.Text;
