@@ -6,7 +6,7 @@
       xmlns:local="clr-namespace:Boots.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="500" d:DesignWidth="800"
-      Title="Изменение товара">
+      Title="Изменение товара" Loaded="Page_Loaded">
 
     <Grid Margin="20">
         <Grid.RowDefinitions>

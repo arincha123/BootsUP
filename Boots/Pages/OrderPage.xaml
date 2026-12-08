@@ -9,6 +9,73 @@
       Title="OrderPage">
 
     <Grid>
-        
+        <Grid.RowDefinitions>
+            <RowDefinition Height="45"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+
+        <Button x:Name="BackBtn"
+                Grid.Row="0"
+                Width="100"
+                Height="30"
+                Content="Назад"
+                HorizontalAlignment="Left"
+                Margin="10 0 0 0"
+                VerticalAlignment="Center" 
+                Click="BackBtn_Click"/>
+
+        <ListBox x:Name="OrdList" 
+                 Grid.Row="1"
+                 d:ItemsSource="{d:SampleData ItemCount=5}" 
+                 HorizontalContentAlignment="Stretch" 
+                 MouseDoubleClick="OrdList_MouseDoubleClick">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid Margin="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="3*"/>
+                            <ColumnDefinition Width="1*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Article}"/>
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding OrderStatus.Name}"/>
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding PickupPoint.Name}"/>
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="{Binding OrderDate}"/>
+
+                        <TextBlock Grid.RowSpan="4" Grid.Column="1" Text="{Binding DeliveryDate}" 
+                                   VerticalAlignment="Center" 
+                                   HorizontalAlignment="Center"/>
+
+
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+
+            <ListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel/>
+                </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+
+        </ListBox>
+
+        <Button x:Name="AddOrd"
+        HorizontalAlignment="Right"
+        VerticalAlignment="Bottom"
+        Width="120"
+        Height="35"
+        Grid.Row="2"
+        Grid.ColumnSpan="2"
+        Content="Добавить заказ"
+        Margin="10" 
+        Visibility="Collapsed" Click="AddOrd_Click"/>
+
     </Grid>
 </Page>

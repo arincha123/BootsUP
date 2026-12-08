@@ -47,5 +47,13 @@ namespace Boots
                 e.Cancel = true;
             }
         }
+
+        private void MainFrame_Navigating(object sender, NavigatingCancelEventArgs e)
+        {
+            if (e.Content is Page page && !string.IsNullOrEmpty(page.Title))
+            {
+                this.Title = page.Title;
+            }
+        }
     }
 }

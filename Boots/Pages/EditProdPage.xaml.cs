@@ -30,17 +30,20 @@ namespace Boots.Pages
 
         public EditProdPage(Product prod)
         {
+            
+            InitializeComponent();
+            
             if (prod == null)
             {
                 isNew = true;
                 CurProd = new Product();
+                
             }
             else
             {
                 isNew = false;
                 CurProd = prod;
             }
-            InitializeComponent();
             DataContext = this;
 
             LoadFormData();
@@ -269,6 +272,15 @@ namespace Boots.Pages
             }
 
 
+        }
+
+        private void Page_Loaded(object sender, RoutedEventArgs e)
+        {
+            Window w = Window.GetWindow(this);
+            if (isNew)
+            {
+                w.Title = "Добавление товараж";
+            }
         }
     }
 }

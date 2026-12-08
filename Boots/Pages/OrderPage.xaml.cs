@@ -20,9 +20,49 @@ namespace Boots.Pages
     /// </summary>
     public partial class OrderPage : Page
     {
+        public List<Order> orders;
         public OrderPage()
         {
             InitializeComponent();
+        }
+
+        public void PageLoad()
+        {
+            orders = Core.context.Order.Where(o => o.isFrozen == false).ToList();
+            OrdList.ItemsSource = orders;
+
+            if (UserData.curUser != null && UserData.curUser.RoleId == 1)
+            {
+                AddOrd.Visibility = Visibility.Visible;
+            }
+
+            RefreshList();
+        }
+
+        private void RefreshList()
+        {
+
+            OrdList.Items.Refresh();
+        }
+
+        private void AddOrd_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new EditOrderPage(null));
+        }
+
+        private void OrdList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            ListBox listBox = sender as ListBox;
+            Order ord = listBox.SelectedItem as Order;
+            if (ord != null)
+            {
+                NavigationService.Navigate(new EditOrderPage(ord));
+            }
+        }
+
+        private void BackBtn_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.GoBack();
         }
     }
 }

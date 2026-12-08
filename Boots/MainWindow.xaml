@@ -21,6 +21,6 @@
        VerticalAlignment="Center"/>
 
 
-        <Frame x:Name="MainFrame" Grid.Row="1" NavigationUIVisibility="Hidden" Navigated="MainFrame_Navigated" Source="\Pages\AuthPage.xaml" />
+        <Frame x:Name="MainFrame" Grid.Row="1" NavigationUIVisibility="Hidden" Navigated="MainFrame_Navigated" Source="\Pages\AuthPage.xaml" Navigating="MainFrame_Navigating" />
     </Grid>
 </Window>
