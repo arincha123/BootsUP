@@ -50,7 +50,9 @@
          Margin="10 0 0 0"
          Content="Назад" Click="BackBtn_Click"/>
 
-        <TextBlock Text="ID"
+        
+        
+        <TextBlock x:Name="IDTEXT" Text="ID"
             Width="auto"
              Height="20"
              Margin="5 0"
@@ -64,6 +66,7 @@
                     Margin="5 0"
                     Grid.Column="2"
                    Grid.Row="2"
+                   Visibility="Collapsed"
                    />
 
         <TextBlock Text="Фото товара: "
@@ -213,7 +216,7 @@
 
         <TextBlock Text="Скидка: "
     Grid.Column="1"
-    Grid.Row="11"
+    Grid.Row="12"
     VerticalAlignment="Center"
     HorizontalAlignment="Stretch"/>
 

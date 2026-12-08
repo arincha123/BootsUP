@@ -8,8 +8,8 @@ namespace Boots
 {
     public static class UserData
     {
-        //public static User curUser { get; set; }
-        public static User curUser = Core.context.User.First(u => u.Id == 1);
+        public static User curUser { get; set; }
+        //public static User curUser = Core.context.User.First(u => u.Id == 1);
         public static bool isLogged => curUser != null;
     }
 }

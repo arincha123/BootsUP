@@ -27,7 +27,33 @@ namespace Boots.Pages
 
         private void LogInBtn_Click(object sender, RoutedEventArgs e)
         {
+            if (string.IsNullOrWhiteSpace(Login.Text))
+            {
+                MessageHelper.ShowWarning("Введите логин");
+                return;
+            }
 
+            if (string.IsNullOrWhiteSpace(Pass.Password))
+            {
+                MessageHelper.ShowWarning("Введите пароль");
+                return;
+            }
+
+            var log = Login.Text;
+            var pas = Pass.Password;
+
+
+            var pers = Core.context.User.FirstOrDefault(u => u.Login == log && u.Password == pas);
+
+            if (pers == null)
+            {
+                MessageHelper.ShowError("Такого пользователя не существует");
+            }
+            else
+            {
+                UserData.curUser = pers;
+                NavigationService.Navigate(new CatalogPage());
+            }
         }
 
         private void btnEnter_Click(object sender, RoutedEventArgs e)

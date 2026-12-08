@@ -1,15 +1,37 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 
 namespace Boots
 {
     public partial class Product
     {
-        public string CoverPath => PhotoPath == null ? "/images/picture.png" : $"/images/{PhotoPath}";
+        public ImageSource CoverPathImg
+        {
+            get
+            {
+                string imagesDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "images");
+                string targetPath = string.IsNullOrWhiteSpace(PhotoPath) ? Path.Combine(imagesDir, "picture.png") : Path.Combine(imagesDir, PhotoPath);
+
+                if (!File.Exists(targetPath))
+                    targetPath = Path.Combine(imagesDir, "picture.png");
+
+                if (!File.Exists(targetPath)) return null;
+
+                var bmp = new BitmapImage();
+                bmp.BeginInit();
+                bmp.CacheOption = BitmapCacheOption.OnLoad;
+                bmp.UriSource = new Uri(targetPath, UriKind.Absolute);
+                bmp.EndInit();
+                return bmp;
+            }
+        }
+
         public bool DiscountMore15 => Discount > 15;
         public bool DiscountIsExist => Discount > 0;
         public decimal ReducePrice => DiscountIsExist ? Price - ((Price * Discount) / 100) : Price;

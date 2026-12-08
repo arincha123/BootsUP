@@ -21,7 +21,7 @@ namespace Boots.Pages
     /// </summary>
     public partial class EditProdPage : Page
     {
-        private static Product CurProd {  get; set; }
+        public Product CurProd {  get; set; }
         private bool isNew;
         private List<String> productCategories;
         private List<String> productSuppliers;
@@ -30,14 +30,14 @@ namespace Boots.Pages
 
         public EditProdPage(Product prod)
         {
-            if (CurProd == null)
+            if (prod == null)
             {
                 isNew = true;
                 CurProd = new Product();
             }
             else
             {
-                isNew = true;
+                isNew = false;
                 CurProd = prod;
             }
             InitializeComponent();
@@ -74,13 +74,14 @@ namespace Boots.Pages
                 ProdQuant.Text = null;
                 ProdDis.Text = null;
                 SaveBtn.Content = "Добавить товар";
-                ProdID.Visibility = Visibility.Collapsed;
+                IDTEXT.Visibility = Visibility.Collapsed;
 
 
             }
             else
             {
                 ProdID.Text = CurProd.Id.ToString();
+                ProdID.Visibility = Visibility.Visible;
                 ProdID.IsEnabled = true;
                 Path.Text = CurProd.PhotoPath;
                 ProdName.Text = CurProd.Name;
@@ -110,34 +111,6 @@ namespace Boots.Pages
             }
         }
 
-        private void SaveImg()
-        {
-            string targetDir = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "images");
-            if (!System.IO.Directory.Exists(targetDir))
-                System.IO.Directory.CreateDirectory(targetDir);
-
-            if (!string.IsNullOrWhiteSpace(CurProd.PhotoPath) && CurProd.PhotoPath != "picture.png")
-            {
-                string oldPath = System.IO.Path.Combine(targetDir, CurProd.PhotoPath);
-                if (System.IO.File.Exists(oldPath))
-                {
-                    try
-                    {
-                        System.IO.File.Delete(oldPath);
-                    }
-                    catch (Exception)
-                    {
-                    }
-                }
-            }
-
-            string fileName = System.IO.Path.GetFileName(_selectedImagePath);
-            string destPath = System.IO.Path.Combine(targetDir, fileName);
-
-            System.IO.File.Copy(_selectedImagePath, destPath, true);
-
-            CurProd.PhotoPath = fileName;
-        }
 
         private void BackBtn_Click(object sender, RoutedEventArgs e)
         {
@@ -219,6 +192,34 @@ namespace Boots.Pages
 
             return true;
         }
+        private void SaveImg()
+        {
+            string targetDir = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "images");
+            if (!System.IO.Directory.Exists(targetDir))
+                System.IO.Directory.CreateDirectory(targetDir);
+
+            if (!string.IsNullOrWhiteSpace(CurProd.PhotoPath) && CurProd.PhotoPath != "picture.png")
+            {
+                string oldPath = System.IO.Path.Combine(targetDir, CurProd.PhotoPath);
+                if (System.IO.File.Exists(oldPath))
+                {
+                    try
+                    {
+                        System.IO.File.Delete(oldPath);
+                    }
+                    catch (Exception)
+                    {
+                    }
+                }
+            }
+
+            string fileName = System.IO.Path.GetFileName(_selectedImagePath);
+            string destPath = System.IO.Path.Combine(targetDir, fileName);
+
+            System.IO.File.Copy(_selectedImagePath, destPath, true);
+
+            CurProd.PhotoPath = fileName;
+        }
 
         private void SaveBtn_Click(object sender, RoutedEventArgs e)
         {
@@ -248,18 +249,18 @@ namespace Boots.Pages
                 CurProd.ManufactureId = Core.context.Manufactures.FirstOrDefault(pm => pm.Name == ProdManuf.SelectedItem.ToString()).Id;
                 CurProd.SuplierId = Core.context.Suppliers.FirstOrDefault(pc => pc.Name == ProdSup.SelectedItem.ToString()).Id;
                 CurProd.Price = Decimal.Parse(ProdPrice.Text);
-                CurProd.UnitOFMeasure = ProdUnit.Text;
-                CurProd.QuantityInStock = int.Parse(ProdQuant.Text);
+                CurProd.UnitMeasurement = ProdUnit.Text;
+                CurProd.QuantityStocke = int.Parse(ProdQuant.Text);
                 CurProd.Discount = int.Parse(ProdDis.Text);
 
-                if (IsNew)
+                if (isNew)
                 {
-                    Core.context.Products.Add(CurProd);
+                    Core.context.Product.Add(CurProd);
                 }
 
                 Core.context.SaveChanges();
                 MessageHelper.ShowInfo("Все изменения сохранены");
-                NavigationService.Navigate(new MainPage());
+                NavigationService.Navigate(new CatalogPage());
 
             }
             catch (Exception ex)

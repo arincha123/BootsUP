@@ -24,7 +24,7 @@ namespace Boots
         public string Article { get; set; }
         public string Name { get; set; }
         public string UnitMeasurement { get; set; }
-        public int Price { get; set; }
+        public decimal Price { get; set; }
         public int SuplierId { get; set; }
         public int ManufactureId { get; set; }
         public int CategoryId { get; set; }
