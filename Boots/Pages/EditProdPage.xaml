@@ -241,11 +241,18 @@
          Margin="5 0" Click="DelBtn_Click"/>
 
             <Button x:Name="SaveBtn"
-         Width="120"
-         Height="30"
-         Content="Сохранить"
-         Margin="5 0"
-         Click="SaveBtn_Click"/>
+                     Width="120"
+                     Height="30"
+                     Content="Сохранить"
+                     Margin="5 0"
+                     Click="SaveBtn_Click"/>
+
+            <Button x:Name="VolBtn"
+                Width="120"
+                Height="30"
+                Content="Расчитать"
+                Margin="5 0"
+                Click="VolBtn_Click"/>
 
         </WrapPanel>
 

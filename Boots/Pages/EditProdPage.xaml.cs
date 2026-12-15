@@ -280,5 +280,17 @@ namespace Boots.Pages
 
         }
 
+        private void VolBtn_Click(object sender, RoutedEventArgs e)
+        {
+            int x = CountLibrary.CalculationClass.VolumeCalculation(
+                CurProd.CategoryId,
+                CurProd.SuplierId,
+                CurProd.QuantityStocke,
+                (float)CurProd.Price,
+                CurProd.Discount
+            );
+            
+            MessageHelper.ShowInfo($"Ваш рассчитанный объём продукта: {x}");
+        }
     }
 }

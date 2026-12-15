@@ -256,6 +256,11 @@
   <ItemGroup>
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="..\CountLibrary\CountLibrary.csproj">
+      <Project>{bfa036f5-3c1a-42a3-b2fb-88b58847725f}</Project>
+      <Name>CountLibrary</Name>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

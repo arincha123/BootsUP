@@ -6,7 +6,7 @@
       xmlns:local="clr-namespace:Boots.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="EditOrderPage" Loaded="Page_Loaded">
+      Title="Изменение заказов" Loaded="Page_Loaded">
 
     <Grid Margin="20">
         <Grid.RowDefinitions>
@@ -31,8 +31,9 @@
                 VerticalAlignment="Center"
                 HorizontalAlignment="Left"
                 Margin="10 0 0 0"
-                Content="Назад
-                " Click="BackBtn_Click"/>
+                Content="Назад"
+                HorizontalContentAlignment="Center"
+                Click="BackBtn_Click"/>
 
         <TextBlock Text="Артикул заказа: "
                    Grid.Column="0"
