@@ -8,7 +8,7 @@ namespace Boots
 {
     public partial class Order
     {
-        public string Article
+        public string NewArticle
         {
             get
             {

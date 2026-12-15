@@ -66,7 +66,7 @@ namespace Boots.Pages
             {
 
 
-                OrdName.Text = curOrder.Article;
+                OrdName.Text = curOrder.NewArticle;
                 OrdStat.SelectedItem = OrdStat.Items.Cast<String>().FirstOrDefault(os => os == curOrder.OrderStatus.StatusName);
                 OrdAdres.SelectedItem = OrdAdres.Items.Cast<String>().FirstOrDefault(oa => oa == curOrder.PickupPoint.Name);
                 OrderDate.SelectedDate = curOrder.DateOrder;

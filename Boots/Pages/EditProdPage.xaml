@@ -42,7 +42,7 @@
         Margin="5"/>
 
         <Button x:Name="BackBtn"
-         Grid.Row="1"
+         Grid.Row="0"
          Width="100"
          Height="25"
          VerticalAlignment="Center"

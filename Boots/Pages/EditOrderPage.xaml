@@ -25,96 +25,97 @@
         </Grid.ColumnDefinitions>
 
         <Button x:Name="BackBtn"
-    Grid.Row="0"
-    Width="100"
-    Height="25"
-    VerticalAlignment="Center"
-    HorizontalAlignment="Left"
-    Margin="10 0 0 0"
-    Content="Назад" Click="BackBtn_Click"/>
+                Grid.Row="0"
+                Width="100"
+                Height="25"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Left"
+                Margin="10 0 0 0"
+                Content="Назад
+                " Click="BackBtn_Click"/>
 
         <TextBlock Text="Артикул заказа: "
-           Grid.Column="0"
-           Grid.Row="1"
-           VerticalAlignment="Center"
-           HorizontalAlignment="Stretch"/>
+                   Grid.Column="0"
+                   Grid.Row="1"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Stretch"/>
 
         <TextBox x:Name="OrdName"
-        Grid.Column="1"
-        Grid.Row="1"
-        Width="auto"
-        Height="20"
-        VerticalContentAlignment="Center"
-         Margin="5 0"/>
+                Grid.Column="1"
+                Grid.Row="1"
+                Width="auto"
+                Height="20"
+                VerticalContentAlignment="Center"
+                 Margin="5 0"/>
 
         <TextBlock Text="Статус заказа: "
-           Grid.Column="0"
-           Grid.Row="2"
-           VerticalAlignment="Center"
-           HorizontalAlignment="Stretch"/>
+                   Grid.Column="0"
+                   Grid.Row="2"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Stretch"/>
 
         <ComboBox x:Name="OrdStat"
-        Grid.Column="1"
-        Grid.Row="2"
-        Width="auto"
-        Height="20"
-        VerticalContentAlignment="Center"
-          Margin="5 0"/>
+                  Grid.Column="1"
+                  Grid.Row="2"
+                  Width="auto"
+                  Height="20"
+                  VerticalContentAlignment="Center"
+                  Margin="5 0"/>
 
         <TextBlock Text="Адрес пункта выдачи: "
-               Grid.Column="0"
-               Grid.Row="3"
-               VerticalAlignment="Center"
-               HorizontalAlignment="Stretch"/>
+                   Grid.Column="0"
+                   Grid.Row="3"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Stretch"/>
 
         <ComboBox x:Name="OrdAdres"
-            Grid.Column="1"
-            Grid.Row="3"
-            Width="auto"
-            Height="20"
-            VerticalContentAlignment="Center"
-              Margin="5 0"/>
+                  Grid.Column="1"
+                  Grid.Row="3"
+                  Width="auto"
+                  Height="20"
+                  VerticalContentAlignment="Center"
+                  Margin="5 0"/>
 
 
         <TextBlock Text="Дата заказа: "
-           Grid.Column="0"
-           Grid.Row="4"
-           VerticalAlignment="Center"
-           HorizontalAlignment="Stretch"/>
+                   Grid.Column="0"
+                   Grid.Row="4"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Stretch"/>
 
         <DatePicker x:Name="OrderDate"
-                Grid.Column="1"
-                Grid.Row="4"
-                Margin="5 0"/>
+                    Grid.Column="1"
+                    Grid.Row="4"
+                    Margin="5 0"/>
 
         <TextBlock Text="Дата доставки: "
-               Grid.Column="0"
-               Grid.Row="5"
-               VerticalAlignment="Center"
-               HorizontalAlignment="Stretch"/>
+                   Grid.Column="0"
+                   Grid.Row="5"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Stretch"/>
 
         <DatePicker x:Name="DeliveryDate"
-                Grid.Column="1"
-                Grid.Row="5"
-                Margin="5 0"/>
+                    Grid.Column="1"
+                    Grid.Row="5"
+                    Margin="5 0"/>
 
-        <WrapPanel
-    Grid.ColumnSpan="3"
-    Grid.Row="12"
-    HorizontalAlignment="Center" VerticalAlignment="Bottom" >
+        <WrapPanel Grid.ColumnSpan="3"
+                   Grid.Row="12"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Bottom" >
 
             <Button x:Name="DelBtn"
-        Width="120"
-        Height="30"
-        Content="Удалить"
-        Margin="5 0" Click="DelBtn_Click"/>
+                    Width="120"
+                    Height="30"
+                    Content="Удалить"
+                    Margin="5 0" Click="DelBtn_Click"/>
 
             <Button x:Name="SaveBtn"
-        Width="120"
-        Height="30"
-        Content="Сохранить"
-        Margin="5 0"
-        Click="SaveBtn_Click"/>
+                    Width="120"
+                    Height="30"
+                    Content="Сохранить"
+                    Margin="5 0"
+                    Click="SaveBtn_Click"/>
 
         </WrapPanel>
 

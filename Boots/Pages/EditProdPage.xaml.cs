@@ -30,39 +30,25 @@ namespace Boots.Pages
 
         public EditProdPage(Product prod)
         {
-            
-            InitializeComponent();
-            
             if (prod == null)
             {
                 isNew = true;
                 CurProd = new Product();
-                
             }
             else
             {
                 isNew = false;
                 CurProd = prod;
             }
+            InitializeComponent();
             DataContext = this;
+            Loaded += (s, e) => Page_Loaded(s, e);
 
             LoadFormData();
-            LoadProdData();
         }
 
-        private void LoadFormData()
-        {
-            productCategories = Core.context.ProductCategory.Select(x => x.Name).ToList();
-            ProdCat.ItemsSource = productCategories;
 
-            productManufs = Core.context.Manufactures.Select(x => x.Name).ToList();
-            ProdManuf.ItemsSource = productManufs;
-
-            productSuppliers = Core.context.Suppliers.Select(x => x.Name).ToList();
-            ProdSup.ItemsSource = productSuppliers;
-        }
-
-        private void LoadProdData()
+        private void Page_Loaded(object sender, RoutedEventArgs e)
         {
             if (isNew)
             {
@@ -102,6 +88,18 @@ namespace Boots.Pages
             }
         }
 
+        private void LoadFormData()
+        {
+            productCategories = Core.context.ProductCategory.Select(x => x.Name).ToList();
+            ProdCat.ItemsSource = productCategories;
+
+            productManufs = Core.context.Manufactures.Select(x => x.Name).ToList();
+            ProdManuf.ItemsSource = productManufs;
+
+            productSuppliers = Core.context.Suppliers.Select(x => x.Name).ToList();
+            ProdSup.ItemsSource = productSuppliers;
+        }
+
         private void AddPhotoBtn_Click(object sender, RoutedEventArgs e)
         {
             var dialog = new Microsoft.Win32.OpenFileDialog();
@@ -122,6 +120,14 @@ namespace Boots.Pages
 
         private void DelBtn_Click(object sender, RoutedEventArgs e)
         {
+            bool isInOrder = Core.context.OrderProduct.Any(p => p.ProductId == CurProd.Id);
+
+            if (isInOrder)
+            {
+                MessageHelper.ShowError("Этот товар присутствует в заказе, удалить его нельзя.");
+                return;
+            }
+
             var res = MessageBox.Show("Вы уверены, что хотите удалить товар", "Предупреждение", MessageBoxButton.YesNo, MessageBoxImage.Warning);
             if (res == MessageBoxResult.Yes)
             {
@@ -274,13 +280,5 @@ namespace Boots.Pages
 
         }
 
-        private void Page_Loaded(object sender, RoutedEventArgs e)
-        {
-            Window w = Window.GetWindow(this);
-            if (isNew)
-            {
-                w.Title = "Добавление товараж";
-            }
-        }
     }
 }

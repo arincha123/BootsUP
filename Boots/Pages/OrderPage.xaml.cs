@@ -24,6 +24,7 @@ namespace Boots.Pages
         public OrderPage()
         {
             InitializeComponent();
+            Loaded += (s, e) => PageLoad();
         }
 
         public void PageLoad()
